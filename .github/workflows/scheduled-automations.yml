@@ -1,0 +1,28 @@
+name: Scheduled Automations
+
+on:
+  # Runs every day at 09:00 UTC. Update this cron expression to change the time.
+  schedule:
+    - cron: "0 9 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  run-automations:
+    name: Run repository automations
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run scheduled automation tasks
+        run: python scripts/run_automations.py
